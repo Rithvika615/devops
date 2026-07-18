@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>25WH5A0541 USER REGISTRATION</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      display: flex;
+      justify-content: center;
+      margin-top: 80px;
+      background: #f4f6f8;
+    }
+
+    .box {
+      width: 320px;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background: white;
+    }
+
+    input, select, button {
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+    }
+
+    button {
+      background: green;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: darkgreen;
+    }
+    #result {
+      margin-top: 10px;
+      font-weight: bold;
+      color: blue;
+      text-align: center;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h3>User Event Registration</h3>
+
+  <!-- Name -->
+  <input type="text" id="name" placeholder="Enter name">
+
+  <!-- Email -->
+  <input type="email" id="email" placeholder="Enter email">
+
+  <!-- Event Dropdown -->
+  <select id="eventId">
+    <option value="">Select Event</option>
+    <option value="1">Tech Conference</option>
+    <option value="2">Music Fest</option>
+  </select>
+
+  <!-- Button -->
+  <button onclick="registerUser()">Register</button>
+
+  <!-- Result -->
+  <p id="result"></p>
+</div>
+
+<script>
+async function registerUser() {
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const eventId = document.getElementById("eventId").value;
+
+  // validation
+  if (!name || !email || !eventId) {
+    alert("Fill all fields");
+    return;
+  }
+  try {
+    // call API Gateway
+    const res = await fetch("http://localhost:5000/register", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ name, email, eventId })
+    });
+
+    const data = await res.json();
+
+    // show response
+    document.getElementById("result").innerText =
+      "Registered Successfully!\n" +
+      "User ID: " + data.user.id + "\n" +
+      "Name: " + data.user.name + "\n" +
+      "Event ID: " + data.registration.eventId;
+
+  } catch (err) {
+    console.error(err);
+    document.getElementById("result").innerText =
+      "Error connecting to gateway. Check backend services.";
+  }
+}
+</script>
+
+</body>
+</html>
+
+
+
