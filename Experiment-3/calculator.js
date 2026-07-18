@@ -1,8 +1,10 @@
 // Simple Calculator Program
 
-function add(a, b) {
-    return a + b;
+function divide(a, b) {
+    return a / b;
 }
+
+console.log("Division:", divide(x, y));
 
 function subtract(a, b) {
     return a - b;
